@@ -74,7 +74,7 @@ impl Default for LinuxSettings {
 #[serde(default, rename_all = "camelCase")]
 pub struct Settings {
     pub server: Server,
-    /// The `_classic_beta_` folder (contains WowB.exe, or the game .app on macOS).
+    /// The client folder (contains WowB.exe/Wow.exe, or the game .app on macOS).
     pub game_dir: String,
     /// textLocale / audioLocale, e.g. frFR.
     pub locale: String,
@@ -146,7 +146,7 @@ impl Settings {
         write_private(&config_dir().join("settings.json"), &serde_json::to_vec_pretty(self).unwrap())
     }
 
-    /// WowB.exe (Windows, Linux/Wine) or the game .app (macOS).
+    /// WowB.exe or Wow.exe (Windows, Linux/Wine), or the game .app (macOS).
     pub fn exe(&self) -> PathBuf {
         game_binary(Path::new(&self.game_dir))
     }
@@ -193,7 +193,13 @@ pub fn installed_version(game_dir: &Path) -> Option<String> {
 
 #[cfg(not(target_os = "macos"))]
 fn game_binary(dir: &Path) -> PathBuf {
-    dir.join("WowB.exe")
+    let wowb = dir.join("WowB.exe");
+    if wowb.is_file() { wowb } else { dir.join("Wow.exe") }
+}
+
+#[cfg(not(target_os = "macos"))]
+fn is_game_binary_name(name: &str) -> bool {
+    name.eq_ignore_ascii_case("WowB.exe") || name.eq_ignore_ascii_case("Wow.exe")
 }
 
 /// Re-signed copy of the game app that the launcher starts on macOS (see macos.rs), next to the original.
@@ -233,14 +239,14 @@ fn detect_game_dir() -> Option<String> {
     }
     #[cfg(target_os = "linux")]
     {
-        // a Lutris entry that already points at WowB.exe
+        // A Lutris entry that already points at a game executable.
         if let Ok(dir) = std::fs::read_dir(home().join(".local/share/lutris/games")) {
             for entry in dir.flatten() {
                 if let Ok(text) = std::fs::read_to_string(entry.path()) {
                     for line in text.lines() {
                         if let Some(exe) = line.trim().strip_prefix("exe:") {
                             let exe = exe.trim().trim_matches(|c| c == '\'' || c == '"');
-                            if exe.to_ascii_lowercase().ends_with("wowb.exe") {
+                            if Path::new(exe).file_name().and_then(|n| n.to_str()).is_some_and(is_game_binary_name) {
                                 if let Some(parent) = Path::new(exe).parent() {
                                     candidates.push(parent.to_path_buf());
                                 }
@@ -256,4 +262,27 @@ fn detect_game_dir() -> Option<String> {
         }
     }
     candidates.into_iter().find(|p| game_binary(p).exists()).map(|p| p.to_string_lossy().into_owned())
+}
+
+#[cfg(all(test, not(target_os = "macos")))]
+mod tests {
+    use super::*;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn game_binary_prefers_wowb_and_falls_back_to_wow() {
+        let unique = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let dir = std::env::temp_dir().join(format!("forever-launcher-game-{unique}"));
+        std::fs::create_dir_all(&dir).unwrap();
+        let wow = dir.join("Wow.exe");
+        let wowb = dir.join("WowB.exe");
+
+        std::fs::write(&wow, []).unwrap();
+        assert_eq!(game_binary(&dir), wow);
+
+        std::fs::write(&wowb, []).unwrap();
+        assert_eq!(game_binary(&dir), wowb);
+
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 }

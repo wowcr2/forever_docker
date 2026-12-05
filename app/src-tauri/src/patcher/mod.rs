@@ -20,6 +20,10 @@ use crate::i18n::{t, tf};
 use memchr::memmem;
 use std::time::{Duration, Instant};
 
+pub(super) fn is_game_process_name(name: &str) -> bool {
+    name.eq_ignore_ascii_case("WowB.exe") || name.eq_ignore_ascii_case("Wow.exe")
+}
+
 const KNOWN_KEYS: [&str; 12] = [
     "9B0671C815DFF513BFD4A2B26AE1F84EC9106841B2FB620DB65F6ADE7C21AD06",
     "112451B9843C2799E4750AA3D9B9AFABF536A645B863C4ADB2078B932B354E04",
@@ -80,6 +84,7 @@ impl Patcher {
         if !(2..=12).contains(&region_group) || region_group == 9 {
             return Err(t("bad_region_group").into());
         }
+
         Ok(Self { keys: KNOWN_KEYS.iter().map(|k| hex32(k).unwrap()).collect(), new_key, group: region_group as usize })
     }
 
@@ -98,6 +103,18 @@ impl Patcher {
             // raw[o + 37] is uninitialised padding: not checked
             if !ok || raw[o + 36] != EXPECTED_FLAGS[e] || raw[o + 38..o + 40] != [0, 0] {
                 return State::Invalid;
+            }
+        }
+
+        #[cfg(test)]
+        mod tests {
+            use super::is_game_process_name;
+
+            #[test]
+            fn recognizes_supported_client_process_names_case_insensitively() {
+                assert!(is_game_process_name("WowB.exe"));
+                assert!(is_game_process_name("WOW.EXE"));
+                assert!(!is_game_process_name("Battle.net.exe"));
             }
         }
         let t = (self.group - 1) * ENTRY + 4;

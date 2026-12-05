@@ -43,7 +43,8 @@ Then `LAUNCHER_REPO=<owner>/<repo>` in the server's `.env` so the website offers
 - **Never** commit, upload or paste `certs/ca/forever_root_ca.key`, `certs/forever.key.pem`, `.env` or passwords.
   `forever_root_ca.crt` is public and is what the launcher needs.
 - Do not add Blizzard files: no game client, game data, artwork, logos or download links to the client.
-- The client must be build 1.60.1.70450; do not suggest ways to get the beta without access.
+- The standard tested client build is 1.60.1.70450. Newer builds are experimental and must match the server's
+`CLIENT_BUILD`; do not suggest ways to get the beta without access.
 - Do not redeploy or restart the worldserver during its first database import (an interrupted import leaves a
   half-filled `world` database).
 - If the build stops at "applying /patches/...", the forever branch probably merged that fix: check upstream and
