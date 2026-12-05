@@ -24,6 +24,18 @@ pub(super) fn is_game_process_name(name: &str) -> bool {
     name.eq_ignore_ascii_case("WowB.exe") || name.eq_ignore_ascii_case("Wow.exe")
 }
 
+#[cfg(test)]
+mod tests {
+    use super::is_game_process_name;
+
+    #[test]
+    fn recognizes_supported_client_process_names_case_insensitively() {
+        assert!(is_game_process_name("WowB.exe"));
+        assert!(is_game_process_name("WOW.EXE"));
+        assert!(!is_game_process_name("Battle.net.exe"));
+    }
+}
+
 const KNOWN_KEYS: [&str; 12] = [
     "9B0671C815DFF513BFD4A2B26AE1F84EC9106841B2FB620DB65F6ADE7C21AD06",
     "112451B9843C2799E4750AA3D9B9AFABF536A645B863C4ADB2078B932B354E04",
@@ -106,17 +118,6 @@ impl Patcher {
             }
         }
 
-        #[cfg(test)]
-        mod tests {
-            use super::is_game_process_name;
-
-            #[test]
-            fn recognizes_supported_client_process_names_case_insensitively() {
-                assert!(is_game_process_name("WowB.exe"));
-                assert!(is_game_process_name("WOW.EXE"));
-                assert!(!is_game_process_name("Battle.net.exe"));
-            }
-        }
         let t = (self.group - 1) * ENTRY + 4;
         if raw[t..t + 32] == self.new_key { State::Patched } else { State::Original }
     }
