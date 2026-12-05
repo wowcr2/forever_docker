@@ -27,8 +27,9 @@ a few fixes of my own found with packet logs.
 The launcher and the website are in English, French, Spanish and Portuguese (Latin America), following the system
 or browser language.
 
-**Requirements on the player side**: the game client in exactly build **1.60.1.70450** (World of Warcraft Forever
-beta, installed with Battle.net). Another build will not connect.
+**Requirements on the player side**: the game client build must match the server's `CLIENT_BUILD`. The standard
+tested build is **1.60.1.70450**; newer builds can be configured experimentally, but are not guaranteed compatible.
+On Windows and Linux, the launcher accepts either `WowB.exe` or `Wow.exe`; on macOS, select the game app.
 
 **No Blizzard assets**: this repository contains no game client, game data, artwork or logo (only screenshots of the
 game running on this server). The launcher and the website use neutral visuals drawn in CSS. The game data the

@@ -50,7 +50,7 @@ const MESSAGES: &[(&str, Texts)] = &[
     ("running", ["Jeu lancé : connectez-vous au royaume", "Game started: log in to the realm", "Juego iniciado: entra al reino", "Jogo iniciado: entre no reino"]),
     ("ready", ["Clé du serveur en place : entrez dans le royaume", "Server key in place: enter the realm", "Clave del servidor lista: entra al reino", "Chave do servidor pronta: entre no reino"]),
     ("closed", ["Le jeu est fermé", "The game is closed", "El juego se cerró", "O jogo foi fechado"]),
-    ("not_started", ["Le jeu n'a pas démarré (aucun WowB.exe trouvé en 3 minutes)", "The game did not start (no WowB.exe found within 3 minutes)", "El juego no arrancó (no se encontró WowB.exe en 3 minutos)", "O jogo não iniciou (nenhum WowB.exe encontrado em 3 minutos)"]),
+    ("not_started", ["Le jeu n'a pas démarré (aucun client WoW trouvé en 3 minutes)", "The game did not start (no WoW client found within 3 minutes)", "El juego no arrancó (no se encontró el cliente WoW en 3 minutos)", "O jogo não iniciou (nenhum cliente WoW encontrado em 3 minutos)"]),
     ("mac_copying", ["Copie du jeu pour Forever (première fois ou après une mise à jour)…", "Copying the game for Forever (first time or after an update)…", "Copiando el juego para Forever (primera vez o tras una actualización)…", "Copiando o jogo para o Forever (primeira vez ou após uma atualização)…"]),
     ("mac_signing", ["Signature de la copie du jeu…", "Signing the game copy…", "Firmando la copia del juego…", "Assinando a cópia do jogo…"]),
     // launch errors

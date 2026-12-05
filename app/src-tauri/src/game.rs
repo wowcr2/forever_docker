@@ -1,4 +1,4 @@
-//! Game preparation and start: WTF config, Launch Options\WoW (auto-login), WowB.exe -launcherlogin.
+//! Game preparation and start: WTF config, Launch Options\WoW (auto-login), and -launcherlogin.
 //! macOS starts a copy of the game app instead: see macos.rs.
 
 use crate::config::Settings;
@@ -85,18 +85,22 @@ pub fn write_launch_options(settings: &Settings, portal: &str, ticket: &str, gam
 
 #[cfg(windows)]
 pub fn spawn(settings: &Settings) -> Result<Child, String> {
-    Command::new(settings.exe())
+    let exe = settings.exe();
+    let exe_name = exe.file_name().unwrap_or_default().to_string_lossy().into_owned();
+    Command::new(&exe)
         .args(["-launcherlogin", "-config", WTF_NAME])
         .current_dir(&settings.game_dir)
         .spawn()
-        .map_err(|e| tf("launch_failed", &[&"WowB.exe", &e]))
+        .map_err(|e| tf("launch_failed", &[&exe_name, &e]))
 }
 
 #[cfg(target_os = "linux")]
 pub fn spawn(settings: &Settings) -> Result<Child, String> {
     let (runner, mut env) = crate::system::runner(settings)?;
+    let exe = settings.exe();
+    let exe_name = exe.file_name().unwrap_or_default().to_string_lossy().into_owned();
     let mut cmd: Vec<String> = runner;
-    cmd.push(settings.exe().to_string_lossy().into_owned());
+    cmd.push(exe.to_string_lossy().into_owned());
     cmd.extend(["-launcherlogin", "-config", WTF_NAME].map(String::from));
     let l = &settings.linux;
     if l.gamescope && crate::system::which("gamescope") {
@@ -119,5 +123,5 @@ pub fn spawn(settings: &Settings) -> Result<Child, String> {
         .envs(env)
         .current_dir(&settings.game_dir)
         .spawn()
-        .map_err(|e| tf("launch_failed", &[&cmd[0], &e]))
+        .map_err(|e| tf("launch_failed", &[&exe_name, &e]))
 }
