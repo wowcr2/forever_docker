@@ -1,4 +1,4 @@
-// Forever Launcher UI. Everything privileged happens in Rust (src-tauri); this file only calls its commands.
+// Azeroth Forge Launcher UI. Privileged operations run in Rust (src-tauri).
 const { invoke } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
 const $ = (id) => document.getElementById(id);
@@ -47,7 +47,7 @@ async function refresh() {
   $('view-login').hidden = logged;
   $('view-play').hidden = !logged;
   $('account').hidden = !logged;
-  $('game-field').textContent = `WoW Forever ${state.gameVersion || '1.60.1.70450'}`;
+  $('game-field').textContent = `WoW Classic ${state.gameVersion || '1.60.1.70450'}`;
   if (logged) {
     $('account-email').textContent = state.email;
     $('avatar').textContent = state.email[0].toUpperCase();

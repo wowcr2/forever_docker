@@ -3,20 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Forever Launcher</title>
+  <title>Azeroth Forge Launcher</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- rotating key art behind everything -->
   <div class="backdrop" aria-hidden="true">
     <div class="bg scene-1"></div>
     <div class="bg scene-2"></div>
     <div class="bg scene-3"></div>
     <div class="shade"></div>
+    <div class="embers"></div>
   </div>
 
   <header class="topbar">
-    <div class="top-logo"><strong>FOREVER</strong><small>WoW 1.60 private server</small></div>
+    <div class="top-logo">
+      <img src="brand-mark.svg" width="46" height="46" alt="">
+      <span class="brand-copy"><strong>Azeroth Forge</strong><small data-i18n="brandSlogan">Forge your legend. Claim Azeroth.</small></span>
+    </div>
 
     <div class="status" id="status" data-state="unknown">
       <span class="dot"></span><span id="status-text" data-i18n="checking">Checking the server…</span>
@@ -47,6 +50,12 @@
   </div>
 
   <main class="stage">
+    <div class="brand-hero" aria-hidden="true">
+      <span class="label" data-i18n="brandRealm">WoW Classic · Realm Forever</span>
+      <h1>Azeroth <span>Forge</span></h1>
+      <p data-i18n="brandSlogan">Forge your legend. Claim Azeroth.</p>
+    </div>
+
     <!-- login -->
     <section class="view view-login" id="view-login" hidden>
       <div class="card">

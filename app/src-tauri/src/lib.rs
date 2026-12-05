@@ -314,5 +314,5 @@ pub fn run() {
             get_state, save_settings, set_language, detect_locale, login, logout, server_status, news, checks, repair, play
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Forever Launcher");
+        .expect("error while running Azeroth Forge Launcher");
 }

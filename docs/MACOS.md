@@ -25,5 +25,5 @@ attempt works.
 The app is not signed by Apple. Players run once:
 
 ```sh
-xattr -cr "/Applications/Forever Launcher.app"
+xattr -cr "/Applications/Azeroth Forge Launcher.app"
 ```

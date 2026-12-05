@@ -36,13 +36,13 @@ impl Default for Server {
         Self {
             name: built_in(option_env!("FOREVER_SERVER_NAME"), "Forever"),
             portal: "trinity.actual.battle.net".into(),
-            address: built_in(option_env!("FOREVER_SERVER_ADDRESS"), "127.0.0.1"),
+            address: built_in(option_env!("FOREVER_SERVER_ADDRESS"), "5.161.36.16"),
             bnet_port: 1119,
             rest_port: 8081,
             world_port: 8085,
             public_key: STOCK_PUBLIC_KEY.into(),
             region_group: 8,
-            website: built_in(option_env!("FOREVER_WEBSITE"), ""),
+            website: built_in(option_env!("FOREVER_WEBSITE"), "https://azerothforge.com"),
         }
     }
 }
@@ -268,6 +268,18 @@ fn detect_game_dir() -> Option<String> {
 mod tests {
     use super::*;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn server_defaults_to_azeroth_forge_when_build_values_are_unset() {
+        let server = Server::default();
+        if option_env!("FOREVER_SERVER_ADDRESS").is_none() {
+            assert_eq!(server.address, "5.161.36.16");
+        }
+        if option_env!("FOREVER_WEBSITE").is_none() {
+            assert_eq!(server.website, "https://azerothforge.com");
+        }
+        assert_eq!(server.portal, "trinity.actual.battle.net");
+    }
 
     #[test]
     fn game_binary_prefers_wowb_and_falls_back_to_wow() {
